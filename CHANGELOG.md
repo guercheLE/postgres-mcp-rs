@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.6] - 2026-09-12
+
+### Fixed
+
+- Corrected the embedded PostgreSQL catalog's declared JSON type for scalar `oid` output columns (e.g. `pg_stat_activity.datid`/`usesysid`), which was wrongly declared `"integer"`. PostgreSQL's `to_jsonb()` always renders a scalar `oid` as its text form (a JSON string), never a JSON number — every sibling pseudo-numeric catalog type (`xid`, `regclass`, `regproc`, `aclitem`, `oidvector`, ...) was already declared correctly as `"string"`; only `oid` itself was mistyped. This was surfacing as a `response did not match the documented schema` warning on nearly every `call` invocation that returns an oid column. Found via end-to-end MCP client testing (stdio and HTTP transports) against a real PostgreSQL 17 instance. Fixed across all 6 embedded catalog versions (14-19beta2) in both the `get`-facing catalog store and the `call`/`execute_sql` output-validation schemas (3,151 properties total); no executable logic changed, since operation argument binding already keyed off `x-postgres-type`, not the declared JSON `type`.
+
 ## [0.2.4] - 2026-07-26
 
 ### Fixed
