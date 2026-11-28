@@ -3,11 +3,11 @@
   "refreshed_at": "2026-07-22T00:43:06Z",
   "versions": [
     {
-      "id": "19beta2",
+      "id": "19",
       "major": 19,
-      "release": "19beta2",
-      "image": "postgres:19beta2-alpine",
-      "prerelease": true
+      "release": "19.0",
+      "image": "postgres:19-alpine",
+      "prerelease": false
     },
     {
       "id": "18",

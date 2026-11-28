@@ -43,7 +43,7 @@ fn schemas_zst_for(api_version: &str) -> Option<&'static [u8]> {
         "16" => Some(include_bytes!("generated_schemas_v16.json.zst")),
         "15" => Some(include_bytes!("generated_schemas_v15.json.zst")),
         "14" => Some(include_bytes!("generated_schemas_v14.json.zst")),
-        "19beta2" => Some(include_bytes!("generated_schemas_v19beta2.json.zst")),
+        "19" => Some(include_bytes!("generated_schemas_v19.json.zst")),
         _ => None,
     }
 }

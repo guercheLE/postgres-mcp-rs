@@ -8,7 +8,7 @@ backed by an embedded, per-PostgreSQL-version catalog of `pg_catalog`/
 `information_schema` operations. This is 6 separate catalogs, one per
 supported PostgreSQL version ([src/data/store.rs](../src/data/store.rs)):
 `mcp_store.db.zst` = version `18` (default), plus `_v14`, `_v15`, `_v16`,
-`_v17`, `_v19beta2`. The default catalog has exactly 500 rows: 346
+`_v17`, `_v19`. The default catalog has exactly 500 rows: 346
 `call_pg_catalog_*` operations (POST, invoking `pg_catalog` functions), 64
 `read_information_schema_*` operations (GET, SQL-standard views), and 90
 `read_pg_catalog_*` operations (GET, PostgreSQL-native catalog/stat views).
@@ -181,7 +181,7 @@ to search for, never as a specific operationId -- e.g. "search for how to
 list a table's indexes," not "call `read_pg_catalog_pg_indexes_...`." This
 is required by the same version-drift reasoning `jira-dc-mcp-rs` documented
 for its own 6 catalogs: this server also embeds 6 PostgreSQL version
-catalogs (14 through 19beta2), and at least one confirmed structural
+catalogs (14 through 19), and at least one confirmed structural
 difference exists between them (`pg_stat_checkpointer` did not exist before
 PostgreSQL 17). Phrasing every step as a natural-language search query,
 followed by "read the schema `get` returns before relying on any field name

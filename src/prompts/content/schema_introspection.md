@@ -9,7 +9,7 @@ step-by-step trace.
 
 Every operation below is described as a capability to search for, never as a
 specific `operationId` -- this server embeds catalogs for six PostgreSQL
-versions (14 through 19beta2), and the exact operation and its response
+versions (14 through 19), and the exact operation and its response
 schema can differ across them. Call `search` with the described capability,
 `get` the operationId it resolves to, and read that operation's *current*
 schema before relying on any field name in it -- never assume a column name

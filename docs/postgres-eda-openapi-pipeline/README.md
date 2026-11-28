@@ -5,7 +5,7 @@ Image line, introspects the live `pg_catalog` and `information_schema` catalogs,
 and generates one synthetic OpenAPI 3.1 YAML file per PostgreSQL version.
 
 The checked-in `versions.json` snapshot currently covers PostgreSQL 14, 15, 16,
-17, and 18, plus the PostgreSQL 19 beta image. The version refresh tool reads
+17, 18, and 19. The version refresh tool reads
 the Docker Official Image project's
 [`versions.json`](https://github.com/docker-library/postgres/blob/master/versions.json)
 and verifies every selected tag with `docker manifest inspect`, so a refresh
@@ -85,7 +85,7 @@ scripts/refresh_versions.sh
 This replaces `versions.json` with the currently maintained major lines from
 the Docker Official Image source. Stable lines use floating major Alpine tags
 such as `postgres:18-alpine`; prereleases use an exact tag such as
-`postgres:19beta2-alpine`. The command fails without changing the manifest if
+`postgres:20beta1-alpine`. The command fails without changing the manifest if
 any selected image tag cannot be resolved by Docker.
 
 Review and commit the manifest change and newly generated OpenAPI directories

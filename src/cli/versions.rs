@@ -34,7 +34,7 @@ const KNOWN_VERSIONS: &[VersionRow] = &[
         is_default: false,
     },
     VersionRow {
-        label: "19beta2",
+        label: "19",
         is_default: false,
     },
 ];

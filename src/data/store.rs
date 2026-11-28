@@ -46,7 +46,7 @@ pub const VERSION_STORE_FILES: &[(&str, &str)] = &[
     ("16", "mcp_store_v16.db"),
     ("15", "mcp_store_v15.db"),
     ("14", "mcp_store_v14.db"),
-    ("19beta2", "mcp_store_v19beta2.db"),
+    ("19", "mcp_store_v19.db"),
 ];
 
 const VERSION_STORE_BYTES: &[(&str, &[u8])] = &[
@@ -55,7 +55,7 @@ const VERSION_STORE_BYTES: &[(&str, &[u8])] = &[
     ("16", include_bytes!("../../mcp_store_v16.db.zst")),
     ("15", include_bytes!("../../mcp_store_v15.db.zst")),
     ("14", include_bytes!("../../mcp_store_v14.db.zst")),
-    ("19beta2", include_bytes!("../../mcp_store_v19beta2.db.zst")),
+    ("19", include_bytes!("../../mcp_store_v19.db.zst")),
 ];
 // mcpify:versions:end
 

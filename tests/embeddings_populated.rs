@@ -43,7 +43,7 @@ fn semantic_endpoints_row_count_matches_endpoints_row_count_for_every_version() 
             "16" => 460,
             "15" => 451,
             "14" => 439,
-            "19beta2" => 492,
+            "19" => 491,
             other => panic!("missing curated operation count for version '{other}'"),
         };
 

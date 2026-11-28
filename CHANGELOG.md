@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- Replaced the PostgreSQL 19beta2 catalog with the PostgreSQL 19.0 release (`POSTGRES_MCP_API_VERSION=19`; the `19beta2` label is no longer accepted). The OpenAPI source was regenerated from `postgres:19-alpine` (19.0) with the EDA pipeline. 19.0 drops 24 beta-only operations (the SQL/PGQ property-graph `information_schema` views and the `pg_get_*_ddl`/data-checksum functions) and changes the `pg_control_checkpoint` result shape (new `logical_decoding` column, `next_multi_offset` is now `bigint`). The curated semantic index for 19 therefore holds 491 operations (the v18 curated set ∩ 19.0); every retained operation is identical to its beta counterpart, so their embeddings carry over. The output-validation schemas cover all 3,472 operations of 19.0. The default version remains 18.
+
 ## [0.2.6] - 2026-09-12
 
 ### Fixed

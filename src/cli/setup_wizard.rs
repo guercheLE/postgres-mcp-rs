@@ -51,19 +51,19 @@ async fn prompt_auth_method() -> anyhow::Result<AuthMethod> {
 
 // mcpify:versions:begin
 async fn prompt_api_version() -> anyhow::Result<String> {
-    let choices = vec!["18 (default/latest)", "17", "16", "15", "14", "19beta2"];
+    let choices = vec!["18 (default)", "17", "16", "15", "14", "19"];
     let selection = tokio::task::spawn_blocking(move || {
         inquire::Select::new("API version to use:", choices).prompt()
     })
     .await??;
 
     Ok(match selection {
-        "18 (default/latest)" => "18".to_string(),
+        "18 (default)" => "18".to_string(),
         "17" => "17".to_string(),
         "16" => "16".to_string(),
         "15" => "15".to_string(),
         "14" => "14".to_string(),
-        "19beta2" => "19beta2".to_string(),
+        "19" => "19".to_string(),
         other => other.to_string(),
     })
 }

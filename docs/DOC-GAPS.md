@@ -331,7 +331,7 @@ across two different releases of this repo.
 
 #### Resulting work
 Corrected the README and `Cargo.toml` wording to list all 6 supported
-versions (14 through 19beta2, defaulting to 18).
+versions (14 through 19, defaulting to 18).
 
 ---
 
